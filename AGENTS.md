@@ -4,11 +4,10 @@ This is a console-only application built on Laravel Rust (`laravel-rust`). It co
 
 ## Project Layout
 
-- `src/main.rs` runs the application.
-- `src/app.rs` configures it (`Application::configure()`): providers, services, config overrides.
+- `src/main.rs` runs the application with `zeroxide::run!`.
+- `src/app.rs` configures it, starting from `zeroxide::configure!()`: providers, services, config overrides.
 - `src/console/` holds commands, one per file; `src/console/mod.rs` declares them and holds the schedule.
-- `src/console/default.rs` replaces the framework's `serve` default so the bare binary lists commands. Keep it.
-- `src/internal/file_store.rs` is the `file` cache store that `src/app.rs` registers. The scheduler uses it for overlap locks.
+- The `zeroxide` crate (https://github.com/ryangjchandler/laravel-zeroxide-framework) makes the bare binary list commands, makes `--version` print the app's version, and provides the `file` cache store, which is the default store and holds the scheduler's overlap locks. Change its behavior through `src/app.rs`, not by copying its code.
 - `src/testing.rs` builds the application for tests.
 - `tests/` holds command tests (`#[laravel::test]`).
 

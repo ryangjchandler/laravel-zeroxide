@@ -32,10 +32,9 @@ The web guides (routing, handlers, Inertia, sessions) don't apply: this applicat
 
 | Thing | Location |
 | --- | --- |
-| Application configuration | `src/app.rs` |
+| Application configuration | `src/app.rs`, starting from `zeroxide::configure!()` |
 | Commands | `src/console/`, one file per command, declared in `src/console/mod.rs` |
 | The schedule | `src/console/mod.rs` |
-| The bare-binary command list | `src/console/default.rs` (leave it in place) |
 | Reusable domain operations | `src/actions/` |
 | Services and API clients | `src/services/` |
 | Config sections | `src/config/` |

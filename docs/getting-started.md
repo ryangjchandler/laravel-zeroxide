@@ -42,15 +42,15 @@ Your application runs without a `.env` file. Copy `.env.example` to `.env` when 
 
 | Path | What it holds |
 | --- | --- |
-| `src/main.rs` | The binary's entry point, which runs your application. |
-| `src/app.rs` | Your application's configuration: providers, services, and config overrides. |
+| `src/main.rs` | The binary's entry point, which runs your application with `zeroxide::run!`. |
+| `src/app.rs` | Your application's configuration, starting from `zeroxide::configure!()`: providers, services, and config overrides. |
 | `src/console/` | Your commands, one per file. `mod.rs` declares them and holds your schedule. |
 | `src/console/rename.rs` | The `app:rename` command, which deletes itself after it runs. |
-| `src/console/default.rs` | The command that runs when the binary gets no command. See [Commands](commands.md#running-without-a-command). |
-| `src/internal/file_store.rs` | The `file` cache store, which keeps values and scheduler locks on disk. See [Configuration](configuration.md#the-file-cache-store). |
 | `src/testing.rs` | Builds your application for tests. |
 | `tests/` | Your tests. |
 | `.github/workflows/` | CI, and a release workflow that builds binaries when you push a tag. |
 | `AGENTS.md`, `.agents/skills/` | Guidance for coding agents. |
+
+The rest comes from the [`zeroxide` crate](https://github.com/ryangjchandler/laravel-zeroxide-framework), a Laravel Rust package that sets your application up as a console application. It lists your commands when the binary gets no command, prints your version for `--version`, and provides the [file cache store](configuration.md#the-file-cache-store). Updates to it arrive through Cargo, as [Updating](updating.md#updating-the-zeroxide-crate) describes.
 
 The template includes an example `inspire` command and a schedule that runs it every hour. Delete them once you've written your own commands: remove `src/console/inspire.rs`, its `mod` line and schedule entry in `src/console/mod.rs`, and its test in `tests/console.rs`.

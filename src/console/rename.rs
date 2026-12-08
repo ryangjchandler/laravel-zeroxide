@@ -112,6 +112,10 @@ fn validate(name: &str) -> Result<(), &'static str> {
         return Err("`app` is the library's name, so choose another.");
     }
 
+    if name == "zeroxide" {
+        return Err("`zeroxide` is the framework crate's name, so choose another.");
+    }
+
     Ok(())
 }
 

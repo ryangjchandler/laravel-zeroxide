@@ -55,9 +55,9 @@ Laravel Rust leaves out colors when output is redirected, when `NO_COLOR` is set
 
 ## Running without a command
 
-A Laravel Rust binary normally starts its web server when it gets no command. Zeroxide replaces that in `src/console/default.rs`, which registers a hidden `serve` command that prints the command list instead. Keep that file. Without it, running your binary with no arguments starts Laravel Rust's HTTP server.
+A Laravel Rust binary normally starts its web server when it gets no command. The `zeroxide` crate replaces that with a hidden `serve` command that prints the command list instead.
 
-To run something else by default, such as an interactive menu, change the body of `list_commands` in that file.
+To run something else by default, such as an interactive menu, register your own hidden command named `serve`. Your application's commands replace the crate's, as [framework commands](#framework-commands) describes.
 
 ## Framework commands
 
@@ -65,4 +65,4 @@ Your command list includes the framework's own commands, such as `cache:clear`, 
 
 ## Version
 
-`--version` (`-V`) prints your package's name and version from `Cargo.toml`, such as `acme 1.2.0`. Laravel Rust's own `--version` prints the framework's version, so `src/main.rs` answers the flag before the framework runs. The command list's heading still shows the Laravel Rust version, because the framework sets it.
+`--version` (`-V`) prints your package's name and version from `Cargo.toml`, such as `acme 1.2.0`. Laravel Rust's own `--version` prints the framework's version, so `zeroxide::run!` in `src/main.rs` answers the flag before the framework runs. The command list's heading still shows the Laravel Rust version, because the framework sets it.

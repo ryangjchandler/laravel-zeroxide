@@ -1,4 +1,3 @@
-mod default;
 mod inspire;
 mod rename;
 

@@ -5,7 +5,7 @@ description: Brings a Zeroxide console application up to date with the latest Ze
 
 # Updating to the Latest Zeroxide Template
 
-A Zeroxide app starts as a copy of the template at https://github.com/ryangjchandler/laravel-zeroxide (branch `main`), then diverges as the developer renames it and adds commands. This skill applies only what the template changed since the app's copy was taken, with a three-way merge, so the developer's edits stay. It updates structure: configuration, CI, agent guidance, and example code. To upgrade the `laravel-rust` crate itself, use the `upgrading-laravel-rust` skill. If the template's changes bump `laravel-rust`, run it afterwards.
+A Zeroxide app starts as a copy of the template at https://github.com/ryangjchandler/laravel-zeroxide (branch `main`), then diverges as the developer renames it and adds commands. This skill applies only what the template changed since the app's copy was taken, with a three-way merge, so the developer's edits stay. It updates structure: configuration, CI, agent guidance, and example code. Zeroxide's runtime behavior lives in the `zeroxide` crate, which updates with `cargo update -p zeroxide` rather than this skill. To upgrade the `laravel-rust` crate itself, use the `upgrading-laravel-rust` skill. If the template's changes bump `laravel-rust`, run it afterwards.
 
 ## 1. Start From a Clean Worktree
 

@@ -18,7 +18,7 @@ Without a `.env` file, the defaults match the table above except for two: `LOG_L
 
 ## The file cache store
 
-Zeroxide adds a `file` cache store, defined in `src/internal/file_store.rs` and registered in `src/app.rs`. It keeps each value and lock as a file, so values last between runs and separate processes on one machine share them.
+The `zeroxide` crate adds a `file` cache store. It keeps each value and lock as a file, so values last between runs and separate processes on one machine share them.
 
 Where the files go depends on the build:
 
@@ -29,11 +29,25 @@ Where the files go depends on the build:
 | Release on macOS | `~/Library/Caches/<name>` |
 | Release on Windows | `%LOCALAPPDATA%\<name>` |
 
-`<name>` is your package name from `Cargo.toml`. A release binary keeps one cache per user, wherever it runs, so it doesn't leave a `storage` directory in each project its users run it from. Every `schedule:run` that one user starts shares that cache, so the scheduler's overlap locks still work. If the release binary can't find the user's cache directory, such as when `HOME` isn't set, it falls back to `storage/framework/cache`. To store the files elsewhere, change the path in `src/app.rs`.
+`<name>` is your package name from `Cargo.toml`. A release binary keeps one cache per user, wherever it runs, so it doesn't leave a `storage` directory in each project its users run it from. Every `schedule:run` that one user starts shares that cache, so the scheduler's overlap locks still work. If the release binary can't find the user's cache directory, such as when `HOME` isn't set, it falls back to `storage/framework/cache`. To store the files elsewhere, replace the store in `src/app.rs`:
+
+```rust
+use std::path::PathBuf;
+
+use laravel::config::cache::StoreConfig;
+use laravel::foundation::ApplicationBuilder;
+
+pub fn configure() -> ApplicationBuilder {
+    zeroxide::configure!().with_config(|config, _| {
+        let path = PathBuf::from("/var/cache/acme");
+        config.cache.add_store("file", StoreConfig::custom("file").settings(path));
+    })
+}
+```
 
 Each operation holds an operating-system file lock, so `cache::add`, increments, and locks stay atomic when several processes use the store at once.
 
-It's your application's default store. Laravel Rust falls back to the `memory` store when `CACHE_STORE` isn't set, so `src/app.rs` changes that fallback to `file`. A binary you ship therefore keeps its cache between runs even without a `.env`. Setting `CACHE_STORE` in `.env` or the environment, such as `CACHE_STORE=memory` or `CACHE_STORE=redis`, picks that store instead. You may also name the file store for one call with `cache::store("file")`. The scheduler uses it for its overlap locks, as [Scheduling](scheduling.md#overlap-and-shared-state) describes. Run `cache:prune` now and then, such as from your schedule, to delete expired files.
+It's your application's default store. Laravel Rust falls back to the `memory` store when `CACHE_STORE` isn't set, so the `zeroxide` crate changes that fallback to `file`. A binary you ship therefore keeps its cache between runs even without a `.env`. Setting `CACHE_STORE` in `.env` or the environment, such as `CACHE_STORE=memory` or `CACHE_STORE=redis`, picks that store instead. You may also name the file store for one call with `cache::store("file")`. The scheduler uses it for its overlap locks, as [Scheduling](scheduling.md#overlap-and-shared-state) describes. Run `cache:prune` now and then, such as from your schedule, to delete expired files.
 
 The file store doesn't coordinate several machines, and network file systems may not honor its file locks. Use `redis` or a database store for that. It also reads the real clock, so tests that move time with `app.travel` don't expire its values. Tests use the `memory` store by default.
 
@@ -44,12 +58,11 @@ A binary you hand to other people still reads `.env` from whatever directory it 
 To read real environment variables only, replace the environment in `src/app.rs`:
 
 ```rust
-use laravel::Application;
 use laravel::config::Env;
 use laravel::foundation::ApplicationBuilder;
 
 pub fn configure() -> ApplicationBuilder {
-    Application::configure().replace_env(Env::from_iter(std::env::vars()))
+    zeroxide::configure!().replace_env(Env::from_iter(std::env::vars()))
 }
 ```
 
