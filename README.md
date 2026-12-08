@@ -16,6 +16,8 @@ cargo test
 
 Copy `.env.example` to `.env` if you want to change settings locally. The binary runs without a `.env` file.
 
+The [docs](docs/README.md) cover commands, configuration, scheduling, testing, distribution, and updating.
+
 ## Writing commands
 
 Add a file under `src/console/`, declare it in `src/console/mod.rs`, and annotate an async function with `#[command]`:
