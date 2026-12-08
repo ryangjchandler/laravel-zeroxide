@@ -45,7 +45,7 @@ cargo pkgid laravel-rust
 
 If `laravel-rust` uses a local `[patch.crates-io]` override pointing at a local framework checkout, do not overwrite it unless the user explicitly asks to switch off the local patch; proceed directly to reading the patched checkout's `docs/upgrade.md`.
 
-Then update `zeroxide`, which depends on `laravel-rust` too. Check the version table in https://github.com/ryangjchandler/laravel-zeroxide-framework#versions for the `zeroxide` release that matches the new `laravel-rust` minor version, set it in `Cargo.toml` if needed, and run `cargo update -p zeroxide`. If no release supports the new version yet, stop and tell the user.
+Then update `zeroxide`, which depends on `laravel-rust` too. `zeroxide`'s minor version follows `laravel-rust`'s, so `zeroxide` 0.4.x works with `laravel-rust` 0.4.x. Set `zeroxide` to the same minor version in `Cargo.toml` if it's a version requirement, and run `cargo update -p zeroxide`. If `cargo info zeroxide` shows no release for the new minor version yet, stop and tell the user.
 
 ## 3. Read the Installed Upgrade Guide
 

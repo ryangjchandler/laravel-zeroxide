@@ -3716,8 +3716,8 @@ dependencies = [
 
 [[package]]
 name = "zeroxide"
-version = "0.1.0"
-source = "git+https://github.com/ryangjchandler/laravel-zeroxide-framework#2f42ba875d8b6c39f724d1df7b30a67c9ee1dbe4"
+version = "0.3.0"
+source = "git+https://github.com/ryangjchandler/laravel-zeroxide-framework#c76eea492cedea0f037becee0ac947bb974e8485"
 dependencies = [
  "laravel-rust",
  "serde",
