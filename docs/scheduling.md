@@ -33,7 +33,7 @@ To run the scheduler without cron, such as in a container or on your own machine
 
 Each `schedule:run` is a separate process. Options that coordinate between runs, such as `without_overlapping`, keep their locks in the cache, so every run must use the same store. The `memory` store lives inside one process, so it can't do that.
 
-The template's schedule calls `schedule.use_cache("file")`, which keeps the scheduler's locks in the [file store](configuration.md#the-file-cache-store). If one run of a `without_overlapping` task is still going when the next minute's `schedule:run` starts, the new run skips it. This needs no database or Redis, and it doesn't change `CACHE_STORE` for the rest of your application.
+The template's schedule calls `schedule.use_cache("file")`, which keeps the scheduler's locks in the [file store](configuration.md#the-file-cache-store). If one run of a `without_overlapping` task is still going when the next minute's `schedule:run` starts, the new run skips it. This needs no database or Redis, and it works whatever `CACHE_STORE` the rest of your application uses.
 
 The file store only coordinates processes on one machine. If several servers run your scheduler, and especially if you use `on_one_runner`, switch to a store they all share: enable the `redis` or a database [framework feature](configuration.md#optional-framework-features), then pass that store to `use_cache`.
 

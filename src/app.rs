@@ -4,7 +4,7 @@ use laravel::Application;
 use laravel::config::cache::StoreConfig;
 use laravel::foundation::ApplicationBuilder;
 
-use crate::support::FileStore;
+use crate::internal::FileStore;
 
 pub fn configure() -> ApplicationBuilder {
     Application::configure()
