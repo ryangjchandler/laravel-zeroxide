@@ -7,7 +7,9 @@ use laravel::schedule::{self, Schedule};
 
 #[schedule::tasks]
 fn schedule(schedule: &mut Schedule) {
-    schedule.command("inspire").hourly();
+    schedule.use_cache("file");
+
+    schedule.command("inspire").hourly().without_overlapping();
 }
 ```
 
@@ -29,6 +31,12 @@ To run the scheduler without cron, such as in a container or on your own machine
 
 ## Overlap and shared state
 
-Each `schedule:run` is a separate process. Options that coordinate between runs, such as `without_overlapping` and `on_one_runner`, keep their locks in the cache, so they need a shared cache store such as `database` or `redis` rather than the `memory` store in `.env.example`. Enable the matching [framework feature](configuration.md#optional-framework-features) and set `CACHE_STORE`, or call `schedule.use_cache(..)`.
+Each `schedule:run` is a separate process. Options that coordinate between runs, such as `without_overlapping`, keep their locks in the cache, so every run must use the same store. The `memory` store lives inside one process, so it can't do that.
+
+The template's schedule calls `schedule.use_cache("file")`, which keeps the scheduler's locks in the [file store](configuration.md#the-file-cache-store). If one run of a `without_overlapping` task is still going when the next minute's `schedule:run` starts, the new run skips it. This needs no database or Redis, and it doesn't change `CACHE_STORE` for the rest of your application.
+
+The file store only coordinates processes on one machine. If several servers run your scheduler, and especially if you use `on_one_runner`, switch to a store they all share: enable the `redis` or a database [framework feature](configuration.md#optional-framework-features), then pass that store to `use_cache`.
+
+If a crash leaves a lock behind, `schedule:clear-cache` removes it.
 
 The [scheduling guide](https://laravel.com/rust/docs/scheduling) covers frequencies, timezones, overlap, sub-minute tasks, hooks, and testing.

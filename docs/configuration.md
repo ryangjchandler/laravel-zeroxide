@@ -10,11 +10,19 @@ Laravel Rust reads its settings from environment variables, and from a `.env` fi
 | --- | --- | --- |
 | `LOG_CHANNEL` | `stderr` | Logs go to stderr, apart from your command's output. |
 | `LOG_LEVEL` | `warn` | Keeps the framework's routine logs out of the terminal. Set `debug` while you investigate a problem. |
-| `CACHE_STORE` | `memory` | The cache lives for one run of the binary. |
+| `CACHE_STORE` | `memory` | The cache lives for one run of the binary. Set `file` to keep values between runs. |
 | `QUEUE_CONNECTION` | `sync` | Queued jobs run straight away, inside the command that dispatched them. |
 | `MAIL_MAILER` | `log` | Mail is written to the log instead of sent. |
 
-Without a `.env` file, the framework's defaults apply. They match the table above except for two: `LOG_LEVEL` defaults to `info`, and `QUEUE_CONNECTION` defaults to `database`. Set any of these in the environment where your binary runs, or switch to a shared store, such as `redis` or `database`, when you need state to last between runs.
+Without a `.env` file, the framework's defaults apply. They match the table above except for two: `LOG_LEVEL` defaults to `info`, and `QUEUE_CONNECTION` defaults to `database`. Set any of these in the environment where your binary runs, or switch to the `file` store when you need state to last between runs.
+
+## The file cache store
+
+Zeroxide adds a `file` cache store, defined in `src/support/file_store.rs` and registered in `src/app.rs`. It keeps each value and lock as a file under `storage/framework/cache`, so values last between runs and separate processes on one machine share them. Each operation holds an operating-system file lock, so `cache::add`, increments, and locks stay atomic when several processes use the store at once.
+
+Use it with `CACHE_STORE=file`, or name it for one call with `cache::store("file")`. The scheduler uses it for its overlap locks, as [Scheduling](scheduling.md#overlap-and-shared-state) describes. Run `cache:prune` now and then, such as from your schedule, to delete expired files.
+
+The file store doesn't coordinate several machines, and network file systems may not honor its file locks. Use `redis` or a database store for that. It also reads the real clock, so tests that move time with `app.travel` don't expire its values. Tests use the `memory` store by default.
 
 ## Ignoring `.env` in a distributed binary
 

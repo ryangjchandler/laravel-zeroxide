@@ -47,6 +47,7 @@ Your application runs without a `.env` file. Copy `.env.example` to `.env` when 
 | `src/console/` | Your commands, one per file. `mod.rs` declares them and holds your schedule. |
 | `src/console/rename.rs` | The `app:rename` command, which deletes itself after it runs. |
 | `src/console/default.rs` | The command that runs when the binary gets no command. See [Commands](commands.md#running-without-a-command). |
+| `src/support/file_store.rs` | The `file` cache store, which keeps values and scheduler locks on disk. See [Configuration](configuration.md#the-file-cache-store). |
 | `src/testing.rs` | Builds your application for tests. |
 | `tests/` | Your tests. |
 | `.github/workflows/` | CI, and a release workflow that builds binaries when you push a tag. |
