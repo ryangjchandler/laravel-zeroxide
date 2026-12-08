@@ -18,7 +18,20 @@ Without a `.env` file, the defaults match the table above except for two: `LOG_L
 
 ## The file cache store
 
-Zeroxide adds a `file` cache store, defined in `src/internal/file_store.rs` and registered in `src/app.rs`. It keeps each value and lock as a file under `storage/framework/cache`, so values last between runs and separate processes on one machine share them. Each operation holds an operating-system file lock, so `cache::add`, increments, and locks stay atomic when several processes use the store at once.
+Zeroxide adds a `file` cache store, defined in `src/internal/file_store.rs` and registered in `src/app.rs`. It keeps each value and lock as a file, so values last between runs and separate processes on one machine share them.
+
+Where the files go depends on the build:
+
+| Build | Directory |
+| --- | --- |
+| Debug (`cargo run`, `cargo test`) | `storage/framework/cache` in the directory the binary runs from |
+| Release on Linux | `$XDG_CACHE_HOME/<name>`, or `~/.cache/<name>` |
+| Release on macOS | `~/Library/Caches/<name>` |
+| Release on Windows | `%LOCALAPPDATA%\<name>` |
+
+`<name>` is your package name from `Cargo.toml`. A release binary keeps one cache per user, wherever it runs, so it doesn't leave a `storage` directory in each project its users run it from. Every `schedule:run` that one user starts shares that cache, so the scheduler's overlap locks still work. If the release binary can't find the user's cache directory, such as when `HOME` isn't set, it falls back to `storage/framework/cache`. To store the files elsewhere, change the path in `src/app.rs`.
+
+Each operation holds an operating-system file lock, so `cache::add`, increments, and locks stay atomic when several processes use the store at once.
 
 It's your application's default store. Laravel Rust falls back to the `memory` store when `CACHE_STORE` isn't set, so `src/app.rs` changes that fallback to `file`. A binary you ship therefore keeps its cache between runs even without a `.env`. Setting `CACHE_STORE` in `.env` or the environment, such as `CACHE_STORE=memory` or `CACHE_STORE=redis`, picks that store instead. You may also name the file store for one call with `cache::store("file")`. The scheduler uses it for its overlap locks, as [Scheduling](scheduling.md#overlap-and-shared-state) describes. Run `cache:prune` now and then, such as from your schedule, to delete expired files.
 
@@ -44,7 +57,7 @@ Tests are unaffected, because `src/testing.rs` builds its own environment.
 
 ## The base path
 
-Laravel Rust resolves `storage/` and other application paths against the directory the binary runs in. A tool that writes files writes them under that directory. That includes the file cache store, which keeps its files in `storage/framework/cache`, and logs from the `daily` log channel. Set `APP_BASE_PATH` in the environment to choose a fixed directory, or build absolute paths yourself.
+Laravel Rust resolves `storage/` and other application paths against the directory the binary runs in. A tool that writes files writes them under that directory. That includes logs from the `daily` log channel, and the file cache store in debug builds. Release builds keep the file cache in the user's cache directory instead, as [the file cache store](#the-file-cache-store) describes. Set `APP_BASE_PATH` in the environment to choose a fixed directory, or build absolute paths yourself.
 
 ## Your own settings
 

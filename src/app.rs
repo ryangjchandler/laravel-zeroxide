@@ -4,12 +4,16 @@ use laravel::Application;
 use laravel::config::cache::StoreConfig;
 use laravel::foundation::ApplicationBuilder;
 
-use crate::internal::FileStore;
+use crate::internal::{FileStore, user_cache_directory};
 
 pub fn configure() -> ApplicationBuilder {
     Application::configure()
         .with_config(|config, env| {
-            let path = config.app.storage_path("framework/cache");
+            // A shipped binary runs from any directory, so it keeps its cache in the user's...
+            let path = user_cache_directory().filter(|_| !cfg!(debug_assertions)).map_or_else(
+                || config.app.storage_path("framework/cache"),
+                |directory| directory.join(env!("CARGO_PKG_NAME")),
+            );
             config
                 .cache
                 .add_store("file", StoreConfig::custom("file").settings(path));
