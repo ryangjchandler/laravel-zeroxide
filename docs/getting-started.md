@@ -10,20 +10,17 @@ On GitHub, click **Use this template** on the Zeroxide repository to create your
 
 ## Naming your application
 
-Your binary takes the package name in `Cargo.toml`, so rename the package first:
+Your binary takes the package name in `Cargo.toml`. Rename the application once, right after you create it:
 
-```toml
-[package]
-name = "acme"
-
-# Keep `app` as the library name when renaming the package...
-[lib]
-name = "app"
+```shell
+cargo run -- app:rename acme
 ```
 
-Keep the `[lib]` name `app`. Laravel Rust and your tests import your code under that name, as in `use app::testing`.
+`app:rename` changes the package name in `Cargo.toml` and `Cargo.lock`, sets `APP_NAME` in `.env.example` (and `.env`, if you've created one) to a title such as `Acme`, and changes the README's heading. Then it deletes its own file and its `mod` line in `src/console/mod.rs`, so it doesn't stay in your command list. Run `cargo run` again to build the binary under its new name, and commit the changes.
 
-Then set `APP_NAME` in `.env.example` to your application's name.
+Leave out the name to be asked for one. Names may use letters, numbers, `-`, and `_`, and must start with a letter.
+
+To rename by hand instead, change `name` under `[package]` in `Cargo.toml`. Keep the `[lib]` name `app`, because Laravel Rust and your tests import your code under that name, as in `use app::testing`.
 
 ## Running commands
 
@@ -46,6 +43,7 @@ Your application runs without a `.env` file. Copy `.env.example` to `.env` when 
 | `src/main.rs` | The binary's entry point, which runs your application. |
 | `src/app.rs` | Your application's configuration: providers, services, and config overrides. |
 | `src/console/` | Your commands, one per file. `mod.rs` declares them and holds your schedule. |
+| `src/console/rename.rs` | The `app:rename` command, which deletes itself after it runs. |
 | `src/console/default.rs` | The command that runs when the binary gets no command. See [Commands](commands.md#running-without-a-command). |
 | `src/testing.rs` | Builds your application for tests. |
 | `tests/` | Your tests. |

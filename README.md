@@ -4,7 +4,11 @@ A starter template for console applications built with [Laravel Rust](https://la
 
 ## Getting started
 
-Create a repository from this template, then rename the package in `Cargo.toml`. The package name becomes your binary's name. Keep the `[lib]` name `app`.
+Create a repository from this template, then give your application its name. The command renames the package and binary, updates `APP_NAME`, and then deletes itself:
+
+```shell
+cargo run -- app:rename acme
+```
 
 You need Rust 1.99 or newer.
 
