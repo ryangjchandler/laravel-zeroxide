@@ -11,7 +11,7 @@ name = "app"
 [dependencies]
 # Inertia and MiniJinja are for web pages, so they're left out...
 laravel-rust = { version = "0.3", default-features = false }
-zeroxide = { git = "https://github.com/ryangjchandler/laravel-zeroxide-framework" }
+zeroxide = "0.3"
 
 [profile.dev]
 debug = "line-tables-only"

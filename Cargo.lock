@@ -3717,7 +3717,8 @@ dependencies = [
 [[package]]
 name = "zeroxide"
 version = "0.3.0"
-source = "git+https://github.com/ryangjchandler/laravel-zeroxide-framework#c76eea492cedea0f037becee0ac947bb974e8485"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0a3090e5033d1b42408829a0c96981bc0d237fccee15ddaaaa8b5bf5e93a05b0"
 dependencies = [
  "laravel-rust",
  "serde",
