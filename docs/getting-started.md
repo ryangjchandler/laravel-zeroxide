@@ -6,8 +6,9 @@ You need Rust 1.99 or newer. Install it with [rustup](https://rustup.rs), or run
 
 ## Creating your application
 
-On GitHub, click **Use this template** on the Zeroxide repository to create your own repository, then clone it. You may also clone Zeroxide directly and start a fresh history.
+On GitHub, click **Use this template** on the Zeroxide repository to create your own repository, then clone it. You may also clone the Zeroxide repository directly and start a fresh history.
 
+<!-- app:rename -->
 ## Naming your application
 
 Your binary takes the package name in `Cargo.toml`. Rename the application once, right after you create it:
@@ -21,6 +22,7 @@ cargo run -- app:rename acme
 Leave out the name to be asked for one. Names may use letters, numbers, `-`, and `_`, and must start with a letter.
 
 To rename by hand instead, change `name` under `[package]` in `Cargo.toml`. Keep the `[lib]` name `app`, because Laravel Rust and your tests import your code under that name, as in `use app::testing`.
+<!-- /app:rename -->
 
 ## Running commands
 

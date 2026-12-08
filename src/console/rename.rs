@@ -74,13 +74,9 @@ async fn rename(
         }
     }
 
-    if root.join("README.md").exists() {
-        let readme = read(root, "README.md")?;
-        write(
-            root,
-            "README.md",
-            &replace_line(&readme, "# Zeroxide", &format!("# {title}"), 1),
-        )?;
+    for file in documents(root)? {
+        let document = read(root, &file)?;
+        write(root, &file, &rename_mentions(&document, &name, &title))?;
     }
 
     remove_self(root)?;
@@ -138,6 +134,85 @@ fn title(name: &str) -> String {
         })
         .collect::<Vec<_>>()
         .join(" ")
+}
+
+/// The README, `AGENTS.md`, and every page in `docs/` that exist...
+fn documents(root: &Path) -> laravel::Result<Vec<String>> {
+    let mut documents: Vec<String> = ["README.md", "AGENTS.md"]
+        .into_iter()
+        .filter(|file| root.join(file).exists())
+        .map(String::from)
+        .collect();
+
+    if root.join("docs").is_dir() {
+        let mut pages: Vec<String> = std::fs::read_dir(root.join("docs"))
+            .context("failed to read `docs`")?
+            .filter_map(|entry| entry.ok()?.file_name().into_string().ok())
+            .filter(|file| file.ends_with(".md"))
+            .map(|file| format!("docs/{file}"))
+            .collect();
+        pages.sort();
+        documents.extend(pages);
+    }
+
+    Ok(documents)
+}
+
+/// Name the app where a document names it, keeping mentions of the Zeroxide template itself, and
+/// drop the instructions for this command...
+fn rename_mentions(contents: &str, name: &str, title: &str) -> String {
+    let contents = without_rename_instructions(contents);
+    let contents = replace_word(&contents, "Zeroxide", title, |rest| {
+        rest.starts_with(" template") || rest.starts_with(" repository")
+    });
+
+    replace_word(&contents, "acme", name, |_| false)
+}
+
+fn without_rename_instructions(contents: &str) -> String {
+    let mut skipping = false;
+    let mut after_block = false;
+
+    contents
+        .split_inclusive('\n')
+        .filter(|line| {
+            let text = line.trim();
+            let blank_after_block = std::mem::take(&mut after_block) && text.is_empty();
+
+            if text == "<!-- app:rename -->" {
+                skipping = true;
+            } else if text == "<!-- /app:rename -->" {
+                skipping = false;
+                after_block = true;
+                return false;
+            }
+
+            !skipping && !blank_after_block && !text.contains("src/console/rename.rs")
+        })
+        .collect()
+}
+
+/// Replace `word` where it stands alone, unless `keep` matches the text after it...
+fn replace_word(contents: &str, word: &str, to: &str, keep: impl Fn(&str) -> bool) -> String {
+    let is_word = |character: char| character.is_ascii_alphanumeric() || matches!(character, '-' | '_');
+    let mut result = String::with_capacity(contents.len());
+    let mut rest = contents;
+
+    while let Some(index) = rest.find(word) {
+        result.push_str(&rest[..index]);
+        let after = &rest[index + word.len()..];
+
+        if result.ends_with(is_word) || after.starts_with(is_word) || keep(after) {
+            result.push_str(word);
+        } else {
+            result.push_str(to);
+        }
+
+        rest = after;
+    }
+
+    result.push_str(rest);
+    result
 }
 
 fn env_value(value: &str) -> String {
