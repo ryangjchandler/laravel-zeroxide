@@ -1,9 +1,9 @@
 ---
 name: writing-laravel-rust-apps
-description: Builds and refactors console commands, scheduled tasks, services, and other code in this console-only Laravel for Rust application, using the installed framework's Markdown documentation. Use when adding or changing commands, prompts, output, scheduling, HTTP client calls, cache, queues, config sections, or any application code.
+description: Builds and refactors console commands, scheduled tasks, services, and other code in this console-only Laravel Rust application, using the installed framework's Markdown documentation. Use when adding or changing commands, prompts, output, scheduling, HTTP client calls, cache, queues, config sections, or any application code.
 ---
 
-# Writing Console Applications with Laravel for Rust
+# Writing Console Applications with Laravel Rust
 
 ## 1. Consult the Installed Framework Docs
 

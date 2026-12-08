@@ -1,11 +1,11 @@
 ---
 name: upgrading-laravel-rust
-description: Upgrades a Laravel for Rust application to the latest (or a specified) laravel-rust release, reads the new version's bundled upgrade guide, applies all applicable breaking-change migrations, and verifies clippy and the test suite. Use when asked to upgrade, update, or bump Laravel for Rust / laravel-rust.
+description: Upgrades a Laravel Rust application to the latest (or a specified) laravel-rust release, reads the new version's bundled upgrade guide, applies all applicable breaking-change migrations, and verifies clippy and the test suite. Use when asked to upgrade, update, or bump Laravel Rust / laravel-rust.
 ---
 
-# Upgrading Laravel for Rust
+# Upgrading Laravel Rust
 
-Follow these steps in order whenever upgrading `laravel-rust` in a Laravel for Rust application.
+Follow these steps in order whenever upgrading `laravel-rust` in a Laravel Rust application.
 
 ## 1. Record the Current Version
 

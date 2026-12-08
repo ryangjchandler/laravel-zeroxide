@@ -1,6 +1,6 @@
-# Laravel for Rust Console Application
+# Laravel Rust Console Application
 
-This is a console-only application built on Laravel for Rust (`laravel-rust`). It compiles to a single binary with no HTTP server and no frontend. Running the binary with no command lists the available commands.
+This is a console-only application built on Laravel Rust (`laravel-rust`). It compiles to a single binary with no HTTP server and no frontend. Running the binary with no command lists the available commands.
 
 ## Project Layout
 

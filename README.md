@@ -1,6 +1,6 @@
 # Zeroxide
 
-A starter template for console applications built with [Laravel for Rust](https://laravel.com/rust). It's Laravel Zero for Rust: the framework's commands, prompts, progress bars, scheduler, container, config, cache, queues, and HTTP client, compiled into one standalone binary with no web server or frontend.
+A starter template for console applications built with [Laravel Rust](https://laravel.com/rust). It's Laravel Zero for Rust: the framework's commands, prompts, progress bars, scheduler, container, config, cache, queues, and HTTP client, compiled into one standalone binary with no web server or frontend.
 
 ## Getting started
 
