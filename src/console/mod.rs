@@ -1,5 +1,4 @@
 mod inspire;
-mod rename;
 
 use laravel::schedule::{self, Schedule};
 

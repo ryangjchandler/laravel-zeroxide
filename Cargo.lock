@@ -3716,9 +3716,9 @@ dependencies = [
 
 [[package]]
 name = "zeroxide"
-version = "0.3.0"
+version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0a3090e5033d1b42408829a0c96981bc0d237fccee15ddaaaa8b5bf5e93a05b0"
+checksum = "c2420d20e9d41742a082d8aa6de8e56cef7c3d3f0df23fae3c2f7e4d6386c104"
 dependencies = [
  "laravel-rust",
  "serde",

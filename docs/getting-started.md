@@ -17,7 +17,7 @@ Your binary takes the package name in `Cargo.toml`. Rename the application once,
 cargo run -- app:rename acme
 ```
 
-`app:rename` changes the package name in `Cargo.toml` and `Cargo.lock`, sets `APP_NAME` in `.env.example` (and `.env`, if you've created one) to a title such as `Acme`, and changes the README's heading. Then it deletes its own file and its `mod` line in `src/console/mod.rs`, so it doesn't stay in your command list. Run `cargo run` again to build the binary under its new name, and commit the changes.
+`app:rename` changes the package name in `Cargo.toml` and `Cargo.lock`, sets `APP_NAME` in `.env.example` (and `.env`, if you've created one) to a title such as `Acme`, and changes the README's heading. The `zeroxide` crate only offers `app:rename` while your package is still called `application`, so it leaves your command list once it has run. Run `cargo run` again to build the binary under its new name, and commit the changes.
 
 Leave out the name to be asked for one. Names may use letters, numbers, `-`, and `_`, and must start with a letter.
 
@@ -45,7 +45,6 @@ Your application runs without a `.env` file. Copy `.env.example` to `.env` when 
 | `src/main.rs` | The binary's entry point, which runs your application with `zeroxide::run!`. |
 | `src/app.rs` | Your application's configuration, starting from `zeroxide::configure!()`: providers, services, and config overrides. |
 | `src/console/` | Your commands, one per file. `mod.rs` declares them and holds your schedule. |
-| `src/console/rename.rs` | The `app:rename` command, which deletes itself after it runs. |
 | `src/testing.rs` | Builds your application for tests. |
 | `tests/` | Your tests. |
 | `.github/workflows/` | CI, and a release workflow that builds binaries when you push a tag. |
