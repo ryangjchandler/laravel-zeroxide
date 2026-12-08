@@ -1,0 +1,67 @@
+name: Release
+
+# Push a tag such as `v1.0.0` to publish standalone binaries on a GitHub release...
+on:
+    push:
+        tags: ['v*']
+
+permissions:
+    contents: write
+
+jobs:
+    release:
+        name: Create release
+        runs-on: ubuntu-latest
+        steps:
+            - name: Create the release
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --generate-notes
+
+    build:
+        name: Build ${{ matrix.target }}
+        needs: release
+        runs-on: ${{ matrix.os }}
+        strategy:
+            fail-fast: false
+            matrix:
+                include:
+                    - { os: ubuntu-latest, target: x86_64-unknown-linux-gnu }
+                    - { os: ubuntu-24.04-arm, target: aarch64-unknown-linux-gnu }
+                    - { os: macos-latest, target: aarch64-apple-darwin }
+                    - { os: windows-latest, target: x86_64-pc-windows-msvc }
+        defaults:
+            run:
+                shell: bash
+        env:
+            CARGO_TERM_COLOR: always
+        steps:
+            - uses: actions/checkout@v7
+
+            - uses: dtolnay/rust-toolchain@stable
+              with:
+                  targets: ${{ matrix.target }}
+
+            - uses: Swatinem/rust-cache@v2
+              with:
+                  key: ${{ matrix.target }}
+
+            - name: Build
+              run: cargo build --release --locked --target ${{ matrix.target }}
+
+            - name: Upload the binary
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                  name=$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[0].name')
+                  archive="$name-$GITHUB_REF_NAME-${{ matrix.target }}"
+                  mkdir "$archive"
+                  if [ "$RUNNER_OS" = "Windows" ]; then
+                      cp "target/${{ matrix.target }}/release/$name.exe" "$archive/"
+                      7z a "$archive.zip" "$archive" > /dev/null
+                      gh release upload "$GITHUB_REF_NAME" "$archive.zip"
+                  else
+                      cp "target/${{ matrix.target }}/release/$name" "$archive/"
+                      tar -czf "$archive.tar.gz" "$archive"
+                      gh release upload "$GITHUB_REF_NAME" "$archive.tar.gz"
+                  fi
