@@ -14,13 +14,13 @@ Laravel Rust reads its settings from environment variables, and from a `.env` fi
 | `QUEUE_CONNECTION` | `sync` | Queued jobs run straight away, inside the command that dispatched them. |
 | `MAIL_MAILER` | `log` | Mail is written to the log instead of sent. |
 
-Without a `.env` file, the framework's defaults apply. They match the table above except for three: `CACHE_STORE` defaults to `memory`, `LOG_LEVEL` to `info`, and `QUEUE_CONNECTION` to `database`. Set any of these in the environment where your binary runs, such as `CACHE_STORE=file` when your binary runs without a `.env` and needs values to last between runs.
+Without a `.env` file, the defaults match the table above except for two: `LOG_LEVEL` defaults to `info`, and `QUEUE_CONNECTION` to `database`. `CACHE_STORE` still defaults to `file`, as [the file cache store](#the-file-cache-store) explains. Set any of these in the environment where your binary runs.
 
 ## The file cache store
 
 Zeroxide adds a `file` cache store, defined in `src/internal/file_store.rs` and registered in `src/app.rs`. It keeps each value and lock as a file under `storage/framework/cache`, so values last between runs and separate processes on one machine share them. Each operation holds an operating-system file lock, so `cache::add`, increments, and locks stay atomic when several processes use the store at once.
 
-`.env.example` makes it the default store with `CACHE_STORE=file`. You may also name it for one call with `cache::store("file")`. The scheduler uses it for its overlap locks, as [Scheduling](scheduling.md#overlap-and-shared-state) describes. Run `cache:prune` now and then, such as from your schedule, to delete expired files.
+It's your application's default store. Laravel Rust falls back to the `memory` store when `CACHE_STORE` isn't set, so `src/app.rs` changes that fallback to `file`. A binary you ship therefore keeps its cache between runs even without a `.env`. Setting `CACHE_STORE` in `.env` or the environment, such as `CACHE_STORE=memory` or `CACHE_STORE=redis`, picks that store instead. You may also name the file store for one call with `cache::store("file")`. The scheduler uses it for its overlap locks, as [Scheduling](scheduling.md#overlap-and-shared-state) describes. Run `cache:prune` now and then, such as from your schedule, to delete expired files.
 
 The file store doesn't coordinate several machines, and network file systems may not honor its file locks. Use `redis` or a database store for that. It also reads the real clock, so tests that move time with `app.travel` don't expire its values. Tests use the `memory` store by default.
 
@@ -44,7 +44,7 @@ Tests are unaffected, because `src/testing.rs` builds its own environment.
 
 ## The base path
 
-Laravel Rust resolves `storage/` and other application paths against the directory the binary runs in. A tool that writes files, such as logs from the `daily` log channel, writes them under that directory. Set `APP_BASE_PATH` in the environment to choose a fixed directory, or build absolute paths yourself.
+Laravel Rust resolves `storage/` and other application paths against the directory the binary runs in. A tool that writes files writes them under that directory. That includes the file cache store, which keeps its files in `storage/framework/cache`, and logs from the `daily` log channel. Set `APP_BASE_PATH` in the environment to choose a fixed directory, or build absolute paths yourself.
 
 ## Your own settings
 
