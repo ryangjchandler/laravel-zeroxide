@@ -32,6 +32,6 @@ The workflow builds with `--locked`, so commit `Cargo.lock`.
 
 ## Before you ship
 
-- Bump `version` in `Cargo.toml` to match your tag.
+- Bump `version` in `Cargo.toml` to match your tag. `--version` prints it.
 - Decide whether your binary should read `.env` from the directory it runs in. A tool other people run usually shouldn't. See [Ignoring `.env` in a distributed binary](configuration.md#ignoring-env-in-a-distributed-binary).
 - macOS shows a warning for unsigned binaries downloaded from the internet. Users can clear it with `xattr -d com.apple.quarantine <binary>`, or you can sign and notarize the binary in the workflow.

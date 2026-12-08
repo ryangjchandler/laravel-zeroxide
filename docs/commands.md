@@ -63,4 +63,6 @@ To run something else by default, such as an interactive menu, change the body o
 
 Your command list includes the framework's own commands, such as `cache:clear`, `queue:work`, and the `schedule:*` commands. To replace one, register a command with the same name. A [command struct](https://laravel.com/rust/docs/console#command-structs) registered with `commands.add` in `src/app.rs` replaces a framework command of the same name.
 
-`--version` prints the version of Laravel Rust, and the command list's heading shows it too. The framework sets both, so they don't show your application's version.
+## Version
+
+`--version` (`-V`) prints your package's name and version from `Cargo.toml`, such as `acme 1.2.0`. Laravel Rust's own `--version` prints the framework's version, so `src/main.rs` answers the flag before the framework runs. The command list's heading still shows the Laravel Rust version, because the framework sets it.
