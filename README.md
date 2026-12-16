@@ -62,7 +62,7 @@ The [console guide](https://laravel.com/rust/docs/console) covers arguments, sty
 The template depends on `laravel-rust` without its web defaults. Enable what you need in `Cargo.toml`, for example a SQLite database:
 
 ```toml
-laravel-rust = { version = "0.3", default-features = false, features = ["database-sqlite"] }
+laravel-rust = { version = "0.4", default-features = false, features = ["database-sqlite"] }
 ```
 
 Other features include `database-postgres`, `database-mysql`, `redis`, `sqs`, `s3`, `ses`, and `opentelemetry`.
