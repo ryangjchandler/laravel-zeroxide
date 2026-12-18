@@ -81,7 +81,7 @@ For settings of your own, such as an API key, define a config section in `src/co
 Zeroxide depends on `laravel-rust` without its default features, which only provide web pages. Turn on what your application needs in `Cargo.toml`:
 
 ```toml
-laravel-rust = { version = "0.3", default-features = false, features = ["database-sqlite"] }
+laravel-rust = { version = "0.4", default-features = false, features = ["database-sqlite"] }
 ```
 
 | Feature | What it adds |
