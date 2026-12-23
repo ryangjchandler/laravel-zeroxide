@@ -10,7 +10,7 @@ Most of Zeroxide's behavior lives in the `zeroxide` crate, so updating it is a C
 cargo update -p zeroxide
 ```
 
-`zeroxide`'s minor version follows Laravel Rust's: `zeroxide` 0.4.x works with `laravel-rust` 0.4.x. Keep both crates on the same minor version in `Cargo.toml`.
+`zeroxide`'s minor version follows Laravel Rust's: `zeroxide` 0.5.x works with `laravel-rust` 0.5.x. Keep both crates on the same minor version in `Cargo.toml`.
 
 ## Pulling in template changes
 
@@ -31,10 +31,10 @@ The first time, your application has no recorded commit, so the skill estimates 
 
 ## Upgrading Laravel Rust
 
-Patch releases within the same minor version, such as 0.4.0 to 0.4.1, need only:
+Patch releases within the same minor version, such as 0.5.0 to 0.5.1, need only:
 
 ```shell
 cargo update -p laravel-rust
 ```
 
-Moving to a new minor version, such as 0.4 to 0.5, means changing the version in `Cargo.toml` and applying the changes listed in the framework's upgrade guide. Ask your agent to upgrade Laravel Rust and the `upgrading-laravel-rust` skill does both, moves `zeroxide` to the same minor version, then runs your tests. The guide also ships in the crate, at `docs/upgrade.md` in the directory the docs-path script prints.
+Moving to a new minor version, such as 0.5 to 0.6, means changing the version in `Cargo.toml` and applying the changes listed in the framework's upgrade guide. Ask your agent to upgrade Laravel Rust and the `upgrading-laravel-rust` skill does both, moves `zeroxide` to the same minor version, then runs your tests. The guide also ships in the crate, at `docs/upgrade.md` in the directory the docs-path script prints.
